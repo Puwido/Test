@@ -1,0 +1,293 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff4fc3;
+    --pink-deep: #c2188f;
+    --ink: #09080c;
+    --panel: #131118;
+    --line: #2c2934;
+    --silver: #c9c7d1;
+    --silver-dim: #8d8a97;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; background: var(--ink); }
+  body {
+    font-family: "Fredoka", sans-serif;
+    color: #fff;
+    background:
+      radial-gradient(1100px 520px at 18% -60px, rgba(255, 79, 195, 0.22), transparent 70%),
+      radial-gradient(900px 600px at 100% 38%, rgba(255, 79, 195, 0.07), transparent 70%),
+      radial-gradient(900px 600px at 0% 72%, rgba(200, 200, 220, 0.05), transparent 70%),
+      linear-gradient(180deg, #110d15 0%, #09080c 30%, #0b0a0f 100%);
+    padding: 0 64px;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: 44px;
+    padding: 64px 0 48px;
+  }
+  .logo {
+    width: 210px; height: 210px;
+    border-radius: 50%;
+    flex: none;
+    box-shadow: 0 0 0 4px #1b1620, 0 0 0 6px rgba(255, 79, 195, 0.55), 0 18px 50px rgba(0, 0, 0, 0.6);
+  }
+  .brand { font-weight: 600; font-size: 30px; letter-spacing: 9px; color: var(--pink); }
+  h1 {
+    font-weight: 700;
+    font-size: 128px;
+    line-height: 1;
+    letter-spacing: 1px;
+    margin: 8px 0 14px;
+    text-shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+  }
+  h1 span { color: var(--pink); }
+  .tagline { font-weight: 600; font-size: 32px; letter-spacing: 3px; color: var(--silver); }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    background: rgba(19, 17, 24, 0.85);
+    margin-bottom: 56px;
+  }
+  .stat { padding: 20px 28px; border-left: 2px solid var(--line); }
+  .stat:first-child { border-left: none; }
+  .stat b { display: block; font-size: 46px; font-weight: 700; line-height: 1.05; }
+  .stat b em { font-style: normal; color: var(--pink); }
+  .stat small { font-size: 21px; font-weight: 600; letter-spacing: 2px; color: var(--silver-dim); }
+
+  section { margin-bottom: 60px; }
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+    border-bottom: 2px solid var(--line);
+    position: relative;
+  }
+  .head::after {
+    content: "";
+    position: absolute; left: 0; bottom: -2px;
+    width: 120px; height: 4px;
+    background: var(--pink);
+    border-radius: 2px;
+  }
+  .head h2 { font-size: 54px; font-weight: 700; letter-spacing: 1px; }
+  .head p { font-size: 26px; font-weight: 600; letter-spacing: 3px; color: var(--silver); }
+  .head p b { color: var(--pink); font-weight: 700; }
+
+  .grid { display: grid; gap: 16px; }
+  .five { grid-template-columns: repeat(5, 1fr); }
+  .feature { grid-template-columns: 1.02fr 1fr 1fr 1fr; grid-template-rows: repeat(3, auto); }
+  .feature .tall { grid-row: 1 / span 3; }
+
+  .tile {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--line);
+    background-color: #1a1820;
+    background-repeat: no-repeat;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+
+  .systems { grid-template-columns: 1fr 1fr; }
+  .system {
+    display: flex;
+    gap: 34px;
+    align-items: center;
+    padding: 34px 38px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background:
+      radial-gradient(500px 260px at 0% 0%, rgba(255, 79, 195, 0.14), transparent 70%),
+      var(--panel);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+  .system svg { width: 190px; height: 214px; flex: none; }
+  .system h3 { font-size: 50px; font-weight: 700; line-height: 1.05; }
+  .system .kind { font-size: 22px; font-weight: 600; letter-spacing: 3px; color: var(--pink); margin-bottom: 10px; }
+  .system .desc { font-size: 25px; font-weight: 500; color: var(--silver); margin: 12px 0 16px; line-height: 1.3; }
+  .system ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+  .system li { font-size: 24px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  .system li::before {
+    content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--pink); flex: none;
+  }
+
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: 10px;
+    padding: 40px 0 60px;
+    border-top: 2px solid var(--line);
+  }
+  .sign { display: flex; align-items: center; gap: 26px; }
+  .sign img { width: 112px; height: 112px; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255, 79, 195, 0.55); }
+  .sign b { display: block; font-size: 44px; font-weight: 700; letter-spacing: 2px; }
+  .sign span { font-size: 28px; font-weight: 600; color: var(--silver); }
+  .cta {
+    text-align: right;
+    font-size: 26px; font-weight: 600; letter-spacing: 2px; color: var(--silver-dim);
+  }
+  .cta b { display: block; font-size: 40px; color: #fff; letter-spacing: 1px; }
+  .cta b em { font-style: normal; color: var(--pink); }
+</style>
+</head>
+<body>
+  <header>
+    <img class="logo" src="file:///C:/Users/Noobg/Downloads/PuwidoSkidSite/assets/images/logo.jpg">
+    <div>
+      <div class="brand">PUWIDO ENTERPRISES</div>
+      <h1>EXPLORE OUR <span>STORE</span></h1>
+      <div class="tagline">QUALITY ASSETS. PROFESSIONAL SYSTEMS. BUILT FOR ROBLOX.</div>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b><em>15</em> Military Models</b><small>MILITARY PACK</small></div>
+    <div class="stat"><b><em>10</em> Scripted Models</b><small>MODEL PACK</small></div>
+    <div class="stat"><b><em>15</em> Scripted UIs</b><small>CHRISTMAS UI PACK</small></div>
+    <div class="stat"><b><em>2</em> Security Systems</b><small>ANTI INJECTION &amp; WARDEN</small></div>
+  </div>
+
+  <section>
+    <div class="head"><h2>MILITARY PACK</h2><p>VEHICLES, AIRCRAFT, DEFENCES &amp; BASES · <b>15 MODELS</b></p></div>
+    <div class="grid five" id="military"></div>
+  </section>
+
+  <section>
+    <div class="head"><h2>MODEL PACK</h2><p>FULLY SCRIPTED, READY TO DRAG IN · <b>10 MODELS</b></p></div>
+    <div class="grid feature" id="models"></div>
+  </section>
+
+  <section>
+    <div class="head"><h2>CHRISTMAS UI PACK</h2><p>FULLY SCRIPTED MENUS · <b>15 UIS</b></p></div>
+    <div class="grid five" id="ui"></div>
+  </section>
+
+  <section>
+    <div class="head"><h2>GAME SECURITY</h2><p>PROTECT YOUR GAME · <b>2 SYSTEMS</b></p></div>
+    <div class="grid systems">
+      <div class="system">
+        <svg viewBox="0 0 190 214">
+          <path d="M95 6 L176 36 V102 C176 152 142 188 95 208 C48 188 14 152 14 102 V36 Z" fill="#1c1822" stroke="#ff4fc3" stroke-width="7"/>
+          <path d="M95 30 L154 52 V102 C154 140 130 168 95 184 C60 168 36 140 36 102 V52 Z" fill="#26212d" stroke="#c9c7d1" stroke-width="3" opacity="0.9"/>
+          <rect x="64" y="96" width="62" height="50" rx="8" fill="#ff4fc3"/>
+          <path d="M76 96 V82 a19 19 0 0 1 38 0 V96" fill="none" stroke="#c9c7d1" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="95" cy="116" r="7" fill="#1c1822"/>
+          <rect x="91.5" y="118" width="7" height="16" rx="3" fill="#1c1822"/>
+        </svg>
+        <div>
+          <div class="kind">SECURITY SYSTEM</div>
+          <h3>ANTI INJECTION</h3>
+          <div class="desc">Anti-injection system with strike-based punishments and a staff admin panel.</div>
+          <ul><li>Blocks injected code</li><li>Strike-based punishments</li><li>Staff admin panel</li><li>Drop-in setup</li></ul>
+        </div>
+      </div>
+      <div class="system">
+        <svg viewBox="0 0 190 214">
+          <path d="M95 6 L176 36 V102 C176 152 142 188 95 208 C48 188 14 152 14 102 V36 Z" fill="#1c1822" stroke="#ff4fc3" stroke-width="7"/>
+          <path d="M95 30 L154 52 V102 C154 140 130 168 95 184 C60 168 36 140 36 102 V52 Z" fill="#26212d" stroke="#c9c7d1" stroke-width="3" opacity="0.9"/>
+          <path d="M40 108 C62 76 128 76 150 108 C128 140 62 140 40 108 Z" fill="#c9c7d1"/>
+          <circle cx="95" cy="108" r="22" fill="#ff4fc3"/>
+          <circle cx="95" cy="108" r="9" fill="#1c1822"/>
+        </svg>
+        <div>
+          <div class="kind">SERVER-SIDE ANTI CHEAT</div>
+          <h3>WARDEN ANTI CHEAT</h3>
+          <div class="desc">Server-side anti-cheat that catches movement exploits, remote abuse and tampering.</div>
+          <ul><li>Movement exploits</li><li>Remote abuse</li><li>Tamper detection</li><li>Runs on the server</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="sign">
+      <img src="file:///C:/Users/Noobg/Downloads/PuwidoSkidSite/assets/images/logo.jpg">
+      <div><b>PUWIDO ENTERPRISES</b><span>Everything You Need to Build Something Great.</span></div>
+    </div>
+    <div class="cta">ALL AVAILABLE NOW<b>in the <em>Puwido Store</em> on Roblox</b></div>
+  </footer>
+
+<script>
+  const ROOT = "file:///C:/Users/Noobg/Downloads/PuwidoSkidSite/";
+  const SRC = {
+    military: { url: ROOT + "puwido-military-pack-showcase.png", w: 2584, h: 1362 },
+    models: { url: ROOT + "puwido-model-pack.png", w: 1890, h: 969 },
+    ui1: { url: ROOT + "puwido-christmas-ui-pack-part1.png", w: 3000, h: 2416 },
+    ui2: { url: ROOT + "puwido-christmas-ui-pack-part2.png", w: 3000, h: 1702 },
+  };
+  const IN = 7; // trim off the old grid lines around each shot
+
+  function grid(cols, rows) {
+    const out = [];
+    for (const [y0, y1] of rows) for (const [x0, x1] of cols) out.push([x0, y0, x1 - x0, y1 - y0]);
+    return out;
+  }
+  const S = 1.292;
+  const military = grid(
+    [[12, 402], [409, 799], [805, 1195], [1201, 1591], [1598, 1988]].map(([a, b]) => [a * S, b * S]),
+    [[194, 471], [479, 756], [764, 1041]].map(([a, b]) => [a * S, b * S])
+  ).map(r => ["military", r]);
+  const uiCols = [[12, 663], [673, 1325], [1335, 1987]].map(([a, b]) => [a * 1.5, b * 1.5]);
+  const ui = [
+    ...grid(uiCols, [[180, 645], [657, 1122], [1133, 1598]].map(([a, b]) => [a * 1.5, b * 1.5])).map(r => ["ui1", r]),
+    ...grid(uiCols, [[180, 645], [657, 1122]].map(([a, b]) => [a * 1.5, b * 1.5])).map(r => ["ui2", r]),
+  ];
+  const models = [
+    ["models", [6, 6, 600, 957], "tall"],
+    ...grid([[612, 1031], [1038, 1457], [1464, 1884]], [[6, 320], [327, 641], [648, 963]]).map(r => ["models", r]),
+  ];
+
+  function place(target, list) {
+    const box = document.getElementById(target);
+    for (const [key, rect, cls] of list) {
+      const el = document.createElement("div");
+      el.className = "tile" + (cls ? " " + cls : "");
+      el.dataset.src = key;
+      el.dataset.rect = JSON.stringify([rect[0] + IN, rect[1] + IN, rect[2] - IN * 2, rect[3] - IN * 2]);
+      box.appendChild(el);
+    }
+  }
+  place("military", military);
+  place("models", models);
+  place("ui", ui);
+
+  function fit() {
+    for (const el of document.querySelectorAll(".tile")) {
+      const src = SRC[el.dataset.src];
+      const [x, y, w, h] = JSON.parse(el.dataset.rect);
+      const width = el.clientWidth;
+      if (!el.classList.contains("tall")) {
+        el.style.height = (width * h / w) + 4 + "px";
+      }
+      const boxH = el.clientHeight;
+      // cover: scale so the shot fills the tile, centred
+      const k = Math.max(width / w, boxH / h);
+      const offX = (width - w * k) / 2;
+      const offY = (boxH - h * k) / 2;
+      el.style.backgroundImage = `url("${src.url}")`;
+      el.style.backgroundSize = `${src.w * k}px ${src.h * k}px`;
+      el.style.backgroundPosition = `${offX - x * k}px ${offY - y * k}px`;
+    }
+  }
+  fit();
+  // the tall arcade tile only knows its height once the small ones are sized
+  fit();
+  document.title = "H=" + document.documentElement.scrollHeight;
+</script>
+</body>
+</html>
